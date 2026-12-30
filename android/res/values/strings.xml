@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ace</string>
+    <string name="channel_name">Ace reminders</string>
+    <string name="channel_desc">Water nudges and your work reminders from Ace.</string>
+</resources>

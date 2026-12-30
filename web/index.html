@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080b">
+  <meta name="color-scheme" content="dark">
+  <title>Ace — Your pocket buddy</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.2 9.4V20a.8.8 0 0 0 .8.8h12a.8.8 0 0 0 .8-.8V9.4"/><path d="M9.6 20.8v-6.2h4.8v6.2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.2 5.2h15.6a1.5 1.5 0 0 1 1.5 1.5v8.8a1.5 1.5 0 0 1-1.5 1.5h-8.2l-4.4 3.4V17H4.2a1.5 1.5 0 0 1-1.5-1.5V6.7a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M7.6 10.6h.01M12 10.6h.01M16.4 10.6h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.6 3.4 3.8 10.2l6.4 2.6 2.6 6.4Z"/><path d="m10.2 12.8 4.6-4.6"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.4"/><path d="M9.6 3.4v3.2M14.4 3.4v3.2M9.6 17.4v3.2M14.4 17.4v3.2M3.4 9.6h3.2M3.4 14.4h3.2M17.4 9.6h3.2M17.4 14.4h3.2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.4a6 6 0 0 0-12 0c0 6.6-2.8 6.9-2.8 8.6h17.6c0-1.7-2.8-2-2.8-8.6Z"/><path d="M9.7 20.2a2.6 2.6 0 0 0 4.6 0"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.5M17 7h3M4 12h3M11.5 12H20M4 17h7.5M16 17h4"/><circle cx="14.8" cy="7" r="2.1"/><circle cx="9.3" cy="12" r="2.1"/><circle cx="13.8" cy="17" r="2.1"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.2" cy="4.2" r="2.1"/><path d="M12.4 8.2 9 11.6l-2.2 3.2"/><path d="m11.8 8.4 4 2 2.6 2.6"/><path d="m11.2 13.4-2 3.2.8 4"/><path d="m12.4 13.4 3 3 .8 4.2"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 18.5V4.8"/><path d="m6.4 10.4 5.6-5.6 5.6 5.6"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-angry" viewBox="0 0 24 24"><path d="M12 21.5c4.2 0 7.2-2.9 7.2-6.9 0-3.9-3-5.9-4.2-9.8-2 2-2.9 4-2.9 5.9-1.1-1.1-2-2.9-2-5.1-2.2 2.1-5.3 5.2-5.3 9 0 4 3 6.9 7.2 6.9Z"/><path d="M12 21.5c-1.9 0-3.1-1.4-3.1-3 0-1.8 1.8-2.9 3.1-4.8 1.3 1.9 3.1 3 3.1 4.8 0 1.6-1.2 3-3.1 3Z"/></symbol>
+    <symbol id="i-frontflip" viewBox="0 0 24 24"><path d="M20.4 12a8.4 8.4 0 1 1-2.7-6.2"/><path d="M20.6 4.2v5.1h-5.1"/><circle cx="12" cy="12" r="2.4"/></symbol>
+    <symbol id="i-backflip" viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 1 0 2.7-6.2"/><path d="M3.4 4.2v5.1h5.1"/><circle cx="12" cy="12" r="2.4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M17.6 11.2V6.4a2 2 0 0 0-4 0v4.4"/><path d="M13.6 10.6V4.4a2 2 0 0 0-4 0v6"/><path d="M9.6 10.6V6.2a2 2 0 0 0-4 0v7.6"/><path d="M17.6 8.6a2 2 0 0 1 4 0v5.6a8 8 0 0 1-8 8h-1.8c-2.7 0-4.4-.9-5.9-2.4l-3.3-3.3a1.9 1.9 0 0 1 2.8-2.6l2.2 1.9"/></symbol>
+    <symbol id="i-highfive" viewBox="0 0 24 24"><path d="M14.8 12V7a1.8 1.8 0 0 0-3.6 0v4"/><path d="M11.2 11V5.6a1.8 1.8 0 0 0-3.6 0v6"/><path d="M7.6 11V7.2a1.8 1.8 0 0 0-3.6 0V14"/><path d="M14.8 9.2a1.8 1.8 0 0 1 3.6 0v5.2a7.6 7.6 0 0 1-7.6 7.4h-1c-2.4 0-4-.8-5.4-2.2l-1.2-1.2"/><path d="m19.4 3 .7 2.2 2.2.8-2.2.7-.7 2.3-.7-2.3-2.3-.7 2.3-.8Z"/><path d="m21.4 16.4.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4Z"/></symbol>
+    <symbol id="i-shoot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.4h3l1.8-2.2h6.4L17 7.4h3a1 1 0 0 1 1 1v10.2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.4a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="10.4" rx="2.6"/><path d="M8.2 10.4V7.8a3.8 3.8 0 0 1 7.6 0v2.6"/><path d="M12 14.6v2.4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.8s6.4 6.7 6.4 11.3a6.4 6.4 0 0 1-12.8 0C5.6 9.5 12 2.8 12 2.8Z"/><path d="M9.2 14.3a2.9 2.9 0 0 0 2.5 2.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.8 12.2a1.2 1.2 0 0 0 1.2 1.1h7a1.2 1.2 0 0 0 1.2-1.1L17.5 7"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3"/><path d="M3.6 10h16.8M8 3.2v4M16 3.2v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.5 4.5L19.2 6.8"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.4h3.4L12 5.2v13.6l-4.6-4.2H4Z"/><path d="M15.6 9a4.3 4.3 0 0 1 0 6M18 6.6a7.8 7.8 0 0 1 0 10.8"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m10 3 1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8Z"/><path d="m18.5 14 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.5c0 4.4 2.9 7.7 7 9.7 4.1-2 7-5.3 7-9.7V5.8Z"/><path d="m9 12 2.1 2.1L15.2 10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.6v.3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L20 8.2 15.8 4 4 15.8Z"/><path d="m13.6 6.2 4.2 4.2"/></symbol>
+    <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.6"/><path d="M12 9v4.4l2.8 1.8M5 4 2.8 6.2M19 4l2.2 2.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-3.8L4 8.6"/><path d="M4 4.4v4.2h4.2"/><path d="M4 13a8 8 0 0 0 14.7 3.8L20 15.4"/><path d="M20 19.6v-4.2h-4.2"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21.2c4 0 7-2.8 7-6.7 0-3.8-2.9-5.7-4.1-9.5-1.9 1.9-2.8 3.8-2.8 5.7-1.1-1.1-2-2.8-2-5-2.1 2-5.1 5-5.1 8.8 0 3.9 3 6.7 7 6.7Z"/></symbol>
+  </svg>
+
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>A</span><i></i></div>
+        <div class="brand-copy">
+          <div class="brand-name">Ace <span class="brand-tag">BUDDY</span></div>
+          <div class="brand-sub" id="brandSub">Your pocket buddy</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="bellBtn" aria-label="Open reminder settings">
+        <svg><use href="#i-bell"/></svg>
+        <span class="icon-dot" id="bellDot" hidden></span>
+      </button>
+    </header>
+
+    <main id="main">
+      <!-- ══════════════ HOME ══════════════ -->
+      <section class="tab-panel active" id="tab-home" data-panel="home">
+        <div class="permission-banner" id="notifyBanner" hidden>
+          <div class="banner-icon"><svg><use href="#i-bell"/></svg></div>
+          <div class="banner-copy"><strong>Reminders are muted</strong><span>Let Ace send notifications so he can nudge you.</span></div>
+          <button class="banner-btn" id="notifyBannerBtn">Allow</button>
+        </div>
+
+        <article class="stage-card">
+          <div class="stage" id="stage">
+            <div class="stage-bg" aria-hidden="true">
+              <div class="stage-glow"></div>
+              <div class="stage-ring ring-1"></div>
+              <div class="stage-ring ring-2"></div>
+              <div class="stage-dots"></div>
+              <span class="star s1">✦</span>
+              <span class="star s2">✦</span>
+              <span class="star s3">✧</span>
+              <span class="star s4">✦</span>
+              <div class="stage-floor"></div>
+            </div>
+
+            <div class="stage-top">
+              <div class="clock-chip"><span class="live-dot"></span><span id="clockBig">9:41</span><span id="clockAmPm">PM</span></div>
+              <button class="next-chip" id="nextChip" aria-label="View reminders">
+                <svg><use href="#i-bell"/></svg><span id="nextChipText">Loading…</span>
+              </button>
+            </div>
+
+            <div class="bubble" id="bubble" role="status" aria-live="polite">
+              <p id="bubbleText">Hi, I'm Ace!</p>
+            </div>
+
+            <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+            <div class="char-shadow" id="charShadow" aria-hidden="true"></div>
+            <div class="char-actor" id="charActor">
+              <img class="char-img is-idle" id="charImg" alt="Ace, your animated buddy" draggable="false">
+              <div class="angry-mark" id="angryMark" aria-hidden="true">💢</div>
+            </div>
+            <div class="stage-floor-glow" aria-hidden="true"></div>
+            <div class="stage-vignette" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="card moves-card">
+          <div class="card-head">
+            <div>
+              <h2>Play with Ace</h2>
+              <p>Tap a move and watch him go.</p>
+            </div>
+            <span class="mini-status" id="moveState">Idle</span>
+          </div>
+          <div class="move-grid" id="moveGrid">
+            <button class="move-btn" data-action="walk" aria-label="Make Ace walk">
+              <span class="move-ico ico-amber"><svg><use href="#i-walk"/></svg></span>
+              <span class="move-lbl">Walk</span>
+            </button>
+            <button class="move-btn" data-action="jump" aria-label="Make Ace jump">
+              <span class="move-ico ico-mint"><svg><use href="#i-jump"/></svg></span>
+              <span class="move-lbl">Jump</span>
+            </button>
+            <button class="move-btn" data-action="angry" aria-label="Make Ace angry">
+              <span class="move-ico ico-coral"><svg><use href="#i-angry"/></svg></span>
+              <span class="move-lbl">Angry</span>
+            </button>
+            <button class="move-btn" data-action="frontflip" aria-label="Make Ace do a front flip">
+              <span class="move-ico ico-violet"><svg><use href="#i-frontflip"/></svg></span>
+              <span class="move-lbl">Front<br>flip</span>
+            </button>
+            <button class="move-btn" data-action="backflip" aria-label="Make Ace do a back flip">
+              <span class="move-ico ico-sky"><svg><use href="#i-backflip"/></svg></span>
+              <span class="move-lbl">Back<br>flip</span>
+            </button>
+          </div>
+          <div class="quick-row">
+            <button class="quick-btn" data-action="wave"><svg><use href="#i-hand"/></svg>Wave</button>
+            <button class="quick-btn" data-action="highfive"><svg><use href="#i-highfive"/></svg>High five</button>
+            <button class="quick-btn" data-action="shoot"><svg><use href="#i-shoot"/></svg>Shoot</button>
+          </div>
+        </article>
+
+        <article class="card cam-card" id="camCard">
+          <div class="card-head">
+            <div>
+              <h2>Gesture Cam</h2>
+              <p>High five, wave or shoot — Ace reacts.</p>
+            </div>
+            <span class="mini-status state-off" id="camState">Off</span>
+          </div>
+
+          <div class="cam-view" id="camView">
+            <video id="camVideo" playsinline muted autoplay></video>
+            <canvas id="camCanvas"></canvas>
+            <div class="cam-idle" id="camIdle">
+              <div class="cam-orb"><svg><use href="#i-camera"/></svg></div>
+              <strong id="camIdleTitle">Let Ace see your hand</strong>
+              <span id="camIdleText">Point the camera at yourself and try a gesture.</span>
+              <button class="btn btn-light cam-start" id="camStartBtn"><svg><use href="#i-camera"/></svg><span id="camStartLabel">Start camera</span></button>
+              <button class="cam-link" id="camSettingsBtn" hidden>Open app settings</button>
+            </div>
+            <div class="cam-guides" id="camGuides" hidden aria-hidden="true">
+              <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+            </div>
+            <div class="cam-loading" id="camLoading" hidden>
+              <div class="spinner"></div>
+              <span id="camLoadingText">Waking up Ace's eyes…</span>
+            </div>
+            <div class="cam-detected" id="camDetected" hidden><span class="detected-dot"></span><span id="camDetectedText">Hand detected</span></div>
+            <div class="cam-hint" id="camHint" hidden>Show your palm or a finger gun</div>
+            <button class="cam-stop" id="camStopBtn" hidden aria-label="Stop camera"><svg><use href="#i-stop"/></svg></button>
+          </div>
+
+          <div class="cam-legend">
+            <span><i class="dot dot-amber"></i>Open palm · high five</span>
+            <span><i class="dot dot-mint"></i>Move palm · wave</span>
+            <span><i class="dot dot-coral"></i>Finger gun · shoot</span>
+          </div>
+          <p class="cam-note"><svg><use href="#i-shield"/></svg>Processed on-device. Nothing is recorded or uploaded.</p>
+        </article>
+      </section>
+
+      <!-- ══════════════ CHAT ══════════════ -->
+      <section class="tab-panel" id="tab-chat" data-panel="chat">
+        <article class="chat-card" id="chatCard">
+          <div class="chat-hero" id="chatHero" data-state="idle">
+            <div class="chat-hero-bg" aria-hidden="true">
+              <div class="chat-glow"></div>
+              <div class="chat-ring r1"></div>
+              <div class="chat-ring r2"></div>
+              <span class="chat-star cs1">✦</span>
+              <span class="chat-star cs2">✧</span>
+              <span class="chat-star cs3">✦</span>
+              <span class="chat-star cs4">✧</span>
+            </div>
+
+            <div class="chat-hero-top">
+              <button type="button" class="brain-pill" id="brainPill" aria-label="Ace's brain status. Open brain settings.">
+                <span class="brain-ico" aria-hidden="true"><svg><use href="#i-chip"/></svg></span>
+                <span class="brain-copy"><strong id="brainPillTitle">Local brain</strong><small id="brainPillSub">Offline · built in</small></span>
+                <i class="brain-dot" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="chat-hero-btn" id="chatSettingsBtn" aria-label="Open brain settings">
+                <svg><use href="#i-settings"/></svg>
+              </button>
+            </div>
+
+            <div class="chat-bubble" id="chatBubble" role="status" aria-live="polite">
+              <p id="chatBubbleText">Hi! I'm Ace.</p>
+              <span class="think-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="chat-bubble-fx" id="chatBubbleFx" aria-hidden="true"></span>
+            </div>
+
+            <div class="chat-ace" id="chatAce" aria-hidden="true">
+              <div class="chat-ace-shadow"></div>
+              <div class="chat-ace-actor" id="chatAceActor">
+                <img id="chatAceImg" alt="" draggable="false">
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Chat with Ace">
+            <div class="chat-empty" id="chatEmpty">
+              <div class="chat-empty-art" aria-hidden="true"><svg><use href="#i-sparkles"/></svg></div>
+              <strong>Say hi to Ace!</strong>
+              <span>Ask a question, set a reminder, log water or request a backflip. Your chat stays on this device.</span>
+            </div>
+          </div>
+
+          <div class="chat-suggest" id="chatSuggest" aria-label="Suggestion chips"></div>
+
+          <form class="chat-form" id="chatForm" autocomplete="off" novalidate>
+            <label class="sr-only" for="chatInput">Message Ace</label>
+            <textarea id="chatInput" rows="1" maxlength="600" placeholder="Message Ace…" enterkeyhint="send"></textarea>
+            <button type="submit" class="chat-send" id="chatSendBtn" aria-label="Send message" disabled><svg><use href="#i-send"/></svg></button>
+          </form>
+        </article>
+      </section>
+
+      <!-- ══════════════ REMINDERS ══════════════ -->
+      <section class="tab-panel" id="tab-remind" data-panel="remind">
+        <article class="card water-card" id="waterCard">
+          <div class="water-head">
+            <div class="head-with-icon">
+              <div class="round-ico ico-mint"><svg><use href="#i-drop"/></svg></div>
+              <div>
+                <h2>Stay hydrated</h2>
+                <p>Ace will nudge you to sip water.</p>
+              </div>
+            </div>
+            <button class="switch switch-mint" id="waterToggle" role="switch" aria-checked="true" aria-label="Water reminders"><span></span></button>
+          </div>
+
+          <div class="water-main">
+            <div class="water-glass" aria-hidden="true">
+              <div class="glass-shine"></div>
+              <div class="glass-water" id="glassWater"><span class="wave"></span><i class="gb b1"></i><i class="gb b2"></i><i class="gb b3"></i></div>
+              <div class="glass-rim"></div>
+            </div>
+            <div class="water-info">
+              <div class="water-count"><span id="waterCount">0</span><small>/ 8 glasses today</small></div>
+              <div class="water-next" id="waterNext"><svg><use href="#i-clock"/></svg><span id="waterNextText">Next sip in 59 min</span></div>
+              <div class="water-dots" id="waterDots" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="water-controls">
+            <button class="btn btn-mint" id="drankBtn"><svg><use href="#i-drop"/></svg>I drank water</button>
+
+            <div class="option-block">
+              <span class="option-label">Remind me every</span>
+              <div class="segmented" id="intervalSeg" role="group" aria-label="Water reminder interval">
+                <button data-min="30">30m</button>
+                <button data-min="60">1h</button>
+                <button data-min="90">1.5h</button>
+                <button data-min="120">2h</button>
+              </div>
+            </div>
+
+            <div class="option-block">
+              <span class="option-label">Active hours</span>
+              <div class="hours-row">
+                <label class="select-wrap"><span class="sr-only">Start hour</span><select id="waterStart"></select></label>
+                <span class="hours-dash">to</span>
+                <label class="select-wrap"><span class="sr-only">End hour</span><select id="waterEnd"></select></label>
+              </div>
+            </div>
+            <p class="option-note" id="waterNote">Ace pauses water nudges outside your active hours.</p>
+          </div>
+        </article>
+
+        <article class="card tasks-card">
+          <div class="card-head">
+            <div>
+              <h2>Work reminders</h2>
+              <p>Up to 5 things Ace will remind you about.</p>
+            </div>
+            <span class="count-badge" id="taskCount">0 / 5</span>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+
+          <div class="task-empty" id="taskEmpty">
+            <div class="empty-art"><svg><use href="#i-alarm"/></svg></div>
+            <strong>Nothing to remind you yet</strong>
+            <span>Add a task and Ace will ping you right on time.</span>
+            <button class="btn btn-ghost btn-small" id="emptyAddBtn"><svg><use href="#i-plus"/></svg>Add your first reminder</button>
+          </div>
+
+          <button class="btn btn-amber add-task-btn" id="addTaskBtn"><svg><use href="#i-plus"/></svg><span>Add reminder</span></button>
+          <p class="task-foot"><svg><use href="#i-info"/></svg>Reminders arrive as notifications even when Ace is closed.</p>
+        </article>
+      </section>
+
+      <!-- ══════════════ SETTINGS ══════════════ -->
+      <section class="tab-panel" id="tab-settings" data-panel="settings">
+        <article class="card brain-card" id="brainCard">
+          <div class="card-head">
+            <div>
+              <h2>Ace's brain</h2>
+              <p>Keep the built-in offline brain, or connect a cloud AI with your own API key.</p>
+            </div>
+            <span class="mini-status state-off" id="brainCardStatus">Offline</span>
+          </div>
+
+          <div class="field brain-field">
+            <label class="field-label" for="brainProvider">Brain</label>
+            <div class="select-wrap">
+              <select id="brainProvider">
+                <option value="local">Local brain — offline, built in</option>
+                <option value="openai">OpenAI</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="ollama">Ollama — on your computer</option>
+                <option value="custom">Custom — OpenAI-compatible</option>
+              </select>
+            </div>
+          </div>
+          <p class="brain-blurb" id="brainBlurb">Offline and instant. Chats, plays animations, sets reminders, tracks water and does quick math.</p>
+
+          <div class="brain-cloud-fields" id="brainCloudFields" hidden>
+            <div class="field brain-field" id="brainKeyField">
+              <label class="field-label" for="brainKey">API key</label>
+              <div class="key-wrap">
+                <input id="brainKey" type="password" placeholder="Paste your API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                <button type="button" class="key-toggle" id="brainKeyToggle" aria-label="Show API key">Show</button>
+              </div>
+            </div>
+            <div class="field brain-field" id="brainUrlField">
+              <label class="field-label" for="brainUrl">Base URL</label>
+              <input id="brainUrl" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            </div>
+            <div class="field brain-field">
+              <label class="field-label" for="brainModel">Model</label>
+              <input id="brainModel" type="text" list="brainModelList" placeholder="gpt-4o-mini" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+              <datalist id="brainModelList"></datalist>
+            </div>
+          </div>
+
+          <p class="brain-status" id="brainStatus" role="status" aria-live="polite" hidden></p>
+
+          <div class="btn-row brain-actions">
+            <button type="button" class="btn btn-amber btn-small" id="brainSaveBtn"><svg><use href="#i-check"/></svg><span id="brainSaveLabel">Save</span></button>
+            <button type="button" class="btn btn-ghost btn-small" id="brainTestBtn"><svg><use href="#i-sparkles"/></svg><span id="brainTestLabel">Test connection</span></button>
+          </div>
+          <div class="btn-row brain-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="brainClearBtn"><svg><use href="#i-trash"/></svg>Clear chat history</button>
+          </div>
+          <p class="brain-note"><svg><use href="#i-shield"/></svg><span id="brainNote">The local brain runs fully offline. Nothing you type leaves your phone.</span></p>
+        </article>
+
+        <article class="card">
+          <div class="section-title"><h2>Ace's style</h2><p>Make him sound and act just how you like.</p></div>
+          <div class="setting-row">
+            <div class="round-ico ico-amber"><svg><use href="#i-volume"/></svg></div>
+            <div class="setting-copy"><strong>Voice</strong><span>Ace speaks his wishes and reactions out loud.</span></div>
+            <button class="switch" id="voiceToggle" role="switch" aria-checked="true" aria-label="Voice"><span></span></button>
+          </div>
+          <div class="setting-row">
+            <div class="round-ico ico-violet"><svg><use href="#i-sparkles"/></svg></div>
+            <div class="setting-copy"><strong>Time greetings</strong><span>Wish me good morning, afternoon, evening or night.</span></div>
+            <button class="switch" id="greetToggle" role="switch" aria-checked="true" aria-label="Time greetings"><span></span></button>
+          </div>
+          <div class="setting-row">
+            <div class="round-ico ico-mint"><svg><use href="#i-hand"/></svg></div>
+            <div class="setting-copy"><strong>Haptics</strong><span>A tiny buzz when you tap a move.</span></div>
+            <button class="switch" id="hapticToggle" role="switch" aria-checked="true" aria-label="Haptics"><span></span></button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-small" id="testVoiceBtn"><svg><use href="#i-volume"/></svg>Test voice</button>
+            <button class="btn btn-ghost btn-small" id="replayGreetBtn"><svg><use href="#i-refresh"/></svg>Replay greeting</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title"><h2>Reminders &amp; permissions</h2><p>Ace needs a little permission to reach you on time.</p></div>
+          <div class="permission-row">
+            <div class="round-ico ico-coral"><svg><use href="#i-bell"/></svg></div>
+            <div class="setting-copy"><strong>Notifications</strong><span id="notifyStatusText">Checking…</span></div>
+            <button class="btn btn-ghost btn-tiny" id="notifyActionBtn">Enable</button>
+          </div>
+          <div class="permission-row">
+            <div class="round-ico ico-sky"><svg><use href="#i-clock"/></svg></div>
+            <div class="setting-copy"><strong>Exact timing</strong><span id="exactStatusText">Checking…</span></div>
+            <button class="btn btn-ghost btn-tiny" id="exactActionBtn">Allow</button>
+          </div>
+          <div class="permission-row">
+            <div class="round-ico ico-mint"><svg><use href="#i-camera"/></svg></div>
+            <div class="setting-copy"><strong>Camera</strong><span id="cameraStatusText">Only used while Gesture Cam is on.</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-title"><h2>Gesture guide</h2><p>Open Gesture Cam on the Home tab, then try these.</p></div>
+          <div class="guide-row">
+            <div class="round-ico ico-amber"><svg><use href="#i-highfive"/></svg></div>
+            <div class="setting-copy"><strong>High five ✋</strong><span>Hold an open palm toward the camera for half a second.</span></div>
+          </div>
+          <div class="guide-row">
+            <div class="round-ico ico-mint"><svg><use href="#i-hand"/></svg></div>
+            <div class="setting-copy"><strong>Wave 👋</strong><span>Wave your open palm from side to side.</span></div>
+          </div>
+          <div class="guide-row">
+            <div class="round-ico ico-coral"><svg><use href="#i-shoot"/></svg></div>
+            <div class="setting-copy"><strong>Shoot 🔫</strong><span>Make a finger gun — index and thumb out, other fingers curled.</span></div>
+          </div>
+          <p class="option-note">Tip: keep your hand about an arm's length away in good light. Works best with one hand in frame.</p>
+        </article>
+
+        <article class="card about-card">
+          <div class="about-top">
+            <div class="brand-mark brand-mark-lg" aria-hidden="true"><span>A</span><i></i></div>
+            <div><strong>Ace <span class="about-ver">v1.1.0</span></strong><span>Your pocket buddy</span></div>
+          </div>
+          <p class="about-text">Ace lives on your device. His eyes read hand gestures on-device, your reminders stay in local storage, and your camera frames never leave the app. The built-in offline brain works with no account, no cloud and no tracking. If you connect a cloud AI in Ace's brain, only your chat messages go to the provider you chose — with your own key.</p>
+          <div class="about-chips">
+            <span><svg><use href="#i-shield"/></svg>On-device</span>
+            <span><svg><use href="#i-lock"/></svg>Private</span>
+            <span><svg><use href="#i-sparkles"/></svg>Offline brain</span>
+            <span><svg><use href="#i-chip"/></svg>Bring your own AI</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="home" aria-current="page">
+        <svg><use href="#i-home"/></svg><span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="chat">
+        <svg><use href="#i-chat"/></svg><span>Chat</span>
+      </button>
+      <button class="nav-btn" data-tab="remind">
+        <span class="nav-ico-wrap"><svg><use href="#i-bell"/></svg><i class="nav-badge" id="navTaskBadge" hidden></i></span><span>Reminders</span>
+      </button>
+      <button class="nav-btn" data-tab="settings">
+        <svg><use href="#i-settings"/></svg><span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add / edit task sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <section class="sheet" id="taskSheet" role="dialog" aria-modal="true" aria-labelledby="taskSheetTitle" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div><h3 id="taskSheetTitle">New reminder</h3><p id="taskSheetSub">What should Ace remind you about?</p></div>
+      <button class="icon-btn sheet-close" id="sheetCloseBtn" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <form id="taskForm" novalidate>
+      <label class="field">
+        <span class="field-label">Task</span>
+        <input id="taskTitle" name="title" type="text" maxlength="60" placeholder="e.g. Send the project update" autocomplete="off" enterkeyhint="done">
+        <span class="field-count"><span id="titleCount">0</span>/60</span>
+      </label>
+      <div class="field">
+        <span class="field-label">Repeat</span>
+        <div class="segmented segmented-lg" id="repeatSeg" role="group" aria-label="Repeat">
+          <button type="button" data-repeat="once" class="active">Once</button>
+          <button type="button" data-repeat="daily">Every day</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <label class="field" id="dateField">
+          <span class="field-label">Date</span>
+          <input id="taskDate" name="date" type="date">
+        </label>
+        <label class="field">
+          <span class="field-label">Time</span>
+          <input id="taskTime" name="time" type="time">
+        </label>
+      </div>
+      <p class="form-error" id="taskError" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" id="sheetCancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-amber" id="taskSaveBtn"><svg><use href="#i-check"/></svg><span>Set reminder</span></button>
+      </div>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/frames.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

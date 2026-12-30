@@ -1,0 +1,19 @@
+# Build output (Ace.apk at the repo root is the installable artifact)
+build/
+dist/
+*.idsig
+
+# Local signing key — never commit
+android/keystore/
+
+# Python / Node caches
+__pycache__/
+*.pyc
+node_modules/
+
+# Source maps for the bundled vendor runtime (not shipped in the APK)
+web/vendor/mediapipe/*.map
+
+# OS noise
+.DS_Store
+Thumbs.db
