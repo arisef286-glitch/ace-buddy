@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arisef286-glitch.github.io/ace-buddy/sitemap.xml

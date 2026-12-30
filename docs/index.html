@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ace — Offline Android Personal Assistant &amp; AI Chat (APK Download)</title>
+  <meta name="description" content="Free Android personal assistant: animated chibi buddy, gesture camera, water &amp; work reminders, and an AI chat brain that works offline or with your own key.">
+  <meta name="keywords" content="Ace app, Android personal assistant, offline AI assistant, Android AI chat app, chibi buddy app, gesture camera app, water reminder app, work reminders, OpenAI Android app, Ollama Android, APK download">
+  <meta name="author" content="arisef286-glitch">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07080b">
+  <link rel="canonical" href="https://arisef286-glitch.github.io/ace-buddy/">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ace — your pocket buddy">
+  <meta property="og:title" content="Ace — Offline Android Personal Assistant &amp; AI Chat">
+  <meta property="og:description" content="An animated chibi buddy with gesture camera, water &amp; work reminders, and an AI chat brain that works offline (or with your own cloud key). Free APK for Android 8.0+.">
+  <meta property="og:url" content="https://arisef286-glitch.github.io/ace-buddy/">
+  <meta property="og:image" content="https://arisef286-glitch.github.io/ace-buddy/screenshots/chat.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ace — Offline Android Personal Assistant &amp; AI Chat">
+  <meta name="twitter:description" content="Animated chibi buddy, gesture camera, water + work reminders, and an AI chat brain that works offline or with your own API key.">
+  <meta name="twitter:image" content="https://arisef286-glitch.github.io/ace-buddy/screenshots/chat.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ace — your pocket buddy",
+    "alternateName": "Ace Android personal assistant",
+    "operatingSystem": "Android 8.0 (API 26) or newer",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Personal assistant",
+    "softwareVersion": "1.1",
+    "datePublished": "2026-12-30",
+    "fileSize": "11.4MB",
+    "downloadUrl": "https://github.com/arisef286-glitch/ace-buddy/releases/download/v1.1/Ace.apk",
+    "installUrl": "https://github.com/arisef286-glitch/ace-buddy/releases/latest",
+    "codeRepository": "https://github.com/arisef286-glitch/ace-buddy",
+    "url": "https://arisef286-glitch.github.io/ace-buddy/",
+    "image": "https://arisef286-glitch.github.io/ace-buddy/screenshots/home.png",
+    "description": "Ace is a free Android personal assistant: an animated chibi buddy, hand-gesture camera reactions, water and work reminders, and an AI chat brain that works fully offline or connects to OpenAI, OpenRouter, Groq, Google Gemini, Ollama or any OpenAI-compatible model with your own API key.",
+    "featureList": [
+      "Chat with Ace using a built-in offline local brain",
+      "Optional cloud AI brain with your own API key (OpenAI, OpenRouter, Groq, Gemini, Ollama, custom)",
+      "9 chibi sprite animations and time-based greetings",
+      "Gesture Cam: high five, wave and finger-gun gestures via MediaPipe",
+      "Water reminders with daily glass counter",
+      "Up to 5 repeating or one-time work reminders with notifications",
+      "Configurable voice, haptics and time greetings",
+      "Works offline by default; no account and no tracking"
+    ],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "arisef286-glitch", "url": "https://github.com/arisef286-glitch" }
+  }
+  </script>
+  <style>
+    :root { --bg: #07080b; --card: #11141b; --line: rgba(255,255,255,.08); --text: #f4f1ea; --muted: #9aa2b1; --amber: #ffb454; --mint: #7ce8c5; --sky: #7cc7ff; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: radial-gradient(1100px 600px at 50% -10%, rgba(255,180,84,.16), transparent 62%), var(--bg); color: var(--text); font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; color: var(--text); font-size: 18px; }
+    .brand .mark { width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(145deg, #ffc46b, #ff8b3d); color: #1b1104; display: grid; place-items: center; font-weight: 900; font-size: 19px; box-shadow: 0 6px 18px rgba(255,150,60,.35); }
+    nav.links { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+    nav.links a { color: var(--muted); }
+    nav.links a:hover { color: var(--text); text-decoration: none; }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; padding: 30px 0 34px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); background: rgba(255,180,84,.1); border: 1px solid rgba(255,180,84,.25); padding: 5px 10px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: clamp(34px, 5.2vw, 54px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 14px; }
+    h1 em { font-style: normal; background: linear-gradient(120deg, #ffd08a, #ff9d4d 55%, #7ce8c5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 560px; margin: 0 0 22px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 20px; border-radius: 14px; font-weight: 800; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #ffc46b, #ff8b3d); color: #1b1104; box-shadow: 0 10px 26px rgba(255,150,60,.32); }
+    .btn-ghost { background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--text); }
+    .meta { color: var(--muted); font-size: 13px; }
+    .meta strong { color: var(--text); }
+    .phone-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 330px; margin-left: auto; }
+    .phone-row img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 22px 50px rgba(0,0,0,.55); background: #0b0d12; }
+    section { padding: 34px 0; }
+    h2 { font-size: clamp(23px, 3vw, 30px); letter-spacing: -.02em; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 22px; max-width: 720px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; }
+    .card .ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; margin-bottom: 10px; background: rgba(255,180,84,.12); border: 1px solid rgba(255,180,84,.2); }
+    .card h3 { margin: 0 0 5px; font-size: 16.5px; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .shots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); background: #0b0d12; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+    .shots figcaption { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 7px; }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 14px; position: relative; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #1b1104; background: linear-gradient(135deg, #ffc46b, #ff8b3d); }
+    .step h3 { margin: 0 34px 5px 0; font-size: 15.5px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .faq summary { cursor: pointer; font-weight: 700; font-size: 15.5px; }
+    .faq p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    .privacy { background: linear-gradient(135deg, rgba(124,232,197,.08), rgba(124,199,255,.05)); border: 1px solid rgba(124,232,197,.2); border-radius: 20px; padding: 22px 22px 18px; }
+    .privacy ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+    .privacy li { margin: 5px 0; }
+    footer { border-top: 1px solid var(--line); margin-top: 26px; padding: 22px 0 40px; color: var(--muted); font-size: 13.5px; }
+    footer a { color: var(--text); }
+    code { background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 22px; }
+      .phone-row { margin: 0 auto; max-width: 360px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      nav.links { display: none; }
+      .grid, .faq, .steps { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shots figure:nth-child(n+4) { display: none; }
+      section { padding: 26px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top" aria-label="Ace — home"><span class="mark" aria-hidden="true">A</span> Ace</a>
+      <nav class="links" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/arisef286-glitch/ace-buddy" rel="noopener">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <span class="tag">Free Android app · v1.1 · APK download</span>
+          <h1>Ace — your pocket buddy that <em>chats, reacts and reminds</em>.</h1>
+          <p class="lead">Ace is a personal assistant for Android: a lively animated chibi buddy who greets you, reacts to hand gestures through your front camera, nudges you to drink water, remembers your work tasks — and now talks with you in an AI chat that works <strong>offline</strong>, or with <strong>your own cloud AI key</strong>.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://github.com/arisef286-glitch/ace-buddy/releases/download/v1.1/Ace.apk" rel="noopener">⬇ Download Ace.apk (v1.1)</a>
+            <a class="btn btn-ghost" href="https://github.com/arisef286-glitch/ace-buddy" rel="noopener">View source on GitHub</a>
+          </div>
+          <p class="meta"><strong>Android 8.0+</strong> · 11.4 MB · signed APK · no account, no ads, no tracking · built-in brain works offline</p>
+        </div>
+        <div class="phone-row" aria-label="Ace app screenshots">
+          <img src="screenshots/home.png" width="780" height="1688" alt="Ace Home screen with the animated chibi character greeting you and action buttons">
+          <img src="screenshots/chat.png" width="780" height="1688" alt="Ace Chat screen showing a conversation with the offline AI brain, reply cards and mini Ace avatar" loading="lazy">
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>What Ace can do</h2>
+        <p class="sub">Everything below is built into one small APK. Animations, gestures, water, reminders and the local brain run entirely on the phone.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="ico" aria-hidden="true">💬</div>
+            <h3>Chat with an AI brain</h3>
+            <p>A fourth Chat tab with a mini animated Ace, typewriter speech bubbles, emoji reactions, result cards and one-tap buttons. The built-in local brain handles chat, jokes, math, actions, reminders, water, settings and navigation offline — or plug in your own cloud model (OpenAI, OpenRouter, Groq, Gemini, Ollama, any OpenAI-compatible server) for open-ended conversation.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">🧒</div>
+            <h3>9 animated chibi poses</h3>
+            <p>Standing, waving, high five, shooting, walking, jump, angry, front flip and back flip — extracted into crisp frames and played on a glowing stage with particles, plus time-of-day greetings (morning, afternoon, evening, night).</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">✋</div>
+            <h3>Gesture Cam</h3>
+            <p>Show your hand to the front camera and Ace reacts on-device using MediaPipe: hold an open palm for a high five ✋, wave it side to side for a wave 👋, or make a finger gun for a shoot 🔫. Camera frames never leave the phone.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">💧</div>
+            <h3>Water reminders</h3>
+            <p>Gentle nudges every 30, 60, 90 or 120 minutes inside your active hours, a daily 8-glass counter that resets each day, and a <strong>Drank</strong> button right on the notification.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">⏰</div>
+            <h3>Work reminders (up to 5)</h3>
+            <p>One-time or daily reminders with exact-time notifications, Done / Got it actions, and survival across app restarts and phone reboots. You can also add and manage them from chat.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">🎙️</div>
+            <h3>Voice &amp; haptics</h3>
+            <p>Ace can speak his reactions with Android text-to-speech, buzz on taps and greetings, and replay his greeting any time. All three can be toggled in Settings — or from chat.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <h2>Screenshots</h2>
+        <p class="sub">Captured from the app's web build in Chrome.</p>
+        <div class="shots">
+          <figure><img src="screenshots/home.png" width="780" height="1688" loading="lazy" alt="Ace Home tab with chibi character, greeting and action buttons"><figcaption>Home</figcaption></figure>
+          <figure><img src="screenshots/chat.png" width="780" height="1688" loading="lazy" alt="Ace Chat tab with offline local brain conversation"><figcaption>Chat (local brain)</figcaption></figure>
+          <figure><img src="screenshots/chat-cloud.png" width="780" height="1688" loading="lazy" alt="Ace Chat tab with a cloud AI reply from OpenAI and tool cards"><figcaption>Chat (cloud brain)</figcaption></figure>
+          <figure><img src="screenshots/reminders.png" width="780" height="1688" loading="lazy" alt="Ace Reminders tab with water counter and work reminder list"><figcaption>Reminders</figcaption></figure>
+          <figure><img src="screenshots/brain.png" width="780" height="1688" loading="lazy" alt="Ace Settings — Ace's brain card with OpenAI, API key and model fields"><figcaption>Ace's brain settings</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>Install in under a minute</h2>
+        <p class="sub">Ace is distributed directly as a signed APK from GitHub Releases (outside the Play Store).</p>
+        <div class="steps">
+          <div class="step"><h3>Download the APK</h3><p>Tap <a href="https://github.com/arisef286-glitch/ace-buddy/releases/download/v1.1/Ace.apk" rel="noopener">Ace.apk</a> on your Android phone. No GitHub account is needed. The file is about 11 MB.</p></div>
+          <div class="step"><h3>Open the file</h3><p>Open <code>Ace.apk</code> from your Downloads or Files app. If Android asks, allow <em>Install unknown apps</em> for the app you opened it from.</p></div>
+          <div class="step"><h3>Tap Install</h3><p>Confirm the install and press <strong>Open</strong>. The launcher shows an amber <strong>A</strong> icon named <strong>Ace</strong>.</p></div>
+          <div class="step"><h3>Say hi to Ace</h3><p>Allow notifications so reminders can reach you. Open the <strong>Chat</strong> tab and type <em>“what can you do?”</em> — or connect a cloud brain in Settings.</p></div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Questions &amp; answers</h2>
+        <div class="faq">
+          <details open>
+            <summary>What is Ace?</summary>
+            <p>Ace is a free personal assistant app for Android with its full source published on GitHub. He lives on your phone as an animated chibi buddy, greets you by time of day, reacts to front-camera hand gestures, reminds you to drink water and finish up to five work tasks, and chats with you through a built-in offline AI brain or an optional cloud model.</p>
+          </details>
+          <details>
+            <summary>Does Ace need an internet connection or an account?</summary>
+            <p>No. The default local brain, animations, Gesture Cam, water reminders and work reminders all work offline, with no account and no tracking. Internet access is only used if you choose to connect a cloud AI provider with your own API key in Settings → Ace's brain.</p>
+          </details>
+          <details>
+            <summary>How does the AI chat work without the cloud?</summary>
+            <p>Ace ships with a small on-device intent engine. It understands commands and questions about Ace, actions (walk, jump, backflip, wave…), reminders (add, list, pause, resume, done, delete), water tracking, settings, tabs, the camera, quick math and chit-chat. For open-ended questions you can paste an API key from OpenAI, OpenRouter, Groq, Google Gemini or a local Ollama server — the cloud model can then call Ace's tools to set reminders, log water and more.</p>
+          </details>
+          <details>
+            <summary>Is my API key safe?</summary>
+            <p>Your key is stored only on your device in the app's local storage and is sent only to the provider base URL you configured. It is never included in chat history, never logged, and switching back to the Local brain stops all network use. Remote providers must use HTTPS; plain HTTP is allowed only for localhost / Ollama.</p>
+          </details>
+          <details>
+            <summary>Which Android versions are supported?</summary>
+            <p>Android 8.0 (API 26) or newer. The APK is about 11.4 MB and is signed. It includes a bundled MediaPipe gesture recognizer so the camera features work without downloading models.</p>
+          </details>
+          <details>
+            <summary>Is Ace on the Google Play Store?</summary>
+            <p>Not currently. Ace is published as a direct APK download on <a href="https://github.com/arisef286-glitch/ace-buddy/releases" rel="noopener">GitHub Releases</a>. You can also build it yourself from the source with a single Python command.</p>
+          </details>
+          <details open>
+            <summary>Why does an “offline” app ask for internet permission?</summary>
+            <p>Only so the optional cloud AI brain can reach the provider you choose. Every v1 feature — animations, gestures, water, reminders, local chat — works with no network at all, and nothing is ever sent anywhere unless you select and save a cloud provider.</p>
+          </details>
+          <details>
+            <summary>Is Ace really free?</summary>
+            <p>Yes. Ace is free to download, and the full source code is on GitHub. If you choose a cloud AI provider, that provider may charge for its own API usage at its normal rates.</p>
+          </details>
+        </div>
+      </section>
+
+      <section>
+        <div class="privacy">
+          <h2>Privacy at a glance</h2>
+          <ul>
+            <li><strong>On-device by default:</strong> reminders, water count, settings, chat history and brain settings live in local storage on your phone.</li>
+            <li><strong>Camera frames stay on the phone:</strong> gestures are recognised in memory and never saved or uploaded.</li>
+            <li><strong>No analytics, no ads, no accounts, no tracking.</strong></li>
+            <li><strong>Cloud AI is opt-in:</strong> only when you choose a provider and save a key are your chat messages, a short system prompt (time + reminders/water summary) and tool definitions sent directly to that provider over HTTPS.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Ace — your pocket buddy</strong> · v1.1 · <a href="https://github.com/arisef286-glitch/ace-buddy" rel="noopener">Source code on GitHub</a> · <a href="https://github.com/arisef286-glitch/ace-buddy/releases" rel="noopener">All releases</a> · <a href="https://github.com/arisef286-glitch/ace-buddy/blob/master/README.md" rel="noopener">Full README</a></p>
+      <p>Built with a WebView + MediaPipe + Python APK pipeline. MediaPipe Tasks Vision (Apache 2.0), Outfit font (SIL OFL).</p>
+    </footer>
+  </div>
+</body>
+</html>

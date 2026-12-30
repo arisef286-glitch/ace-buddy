@@ -9,6 +9,8 @@ OpenAI-compatible server).
 
 The APK is built and ready to install: **[`Ace.apk`](Ace.apk)** (also at `dist/Ace.apk`).
 
+**Website:** [arisef286-glitch.github.io/ace-buddy](https://arisef286-glitch.github.io/ace-buddy/) · **Source:** [github.com/arisef286-glitch/ace-buddy](https://github.com/arisef286-glitch/ace-buddy)
+
 **Direct download (works for anyone, no GitHub account needed):**
 [**Ace.apk — v1.1 release**](https://github.com/arisef286-glitch/ace-buddy/releases/download/v1.1/Ace.apk)
 · [all releases](https://github.com/arisef286-glitch/ace-buddy/releases)
@@ -288,7 +290,8 @@ manifest `web/assets/frames.js`. `make_icons.py` regenerates the launcher icons,
 ```
 Ace.apk                      installable signed APK (copy of dist/Ace.apk)
 dist/Ace.apk                 build output
-docs/screenshots/            screenshots used in this README
+docs/index.html              GitHub Pages landing page (SEO metadata, sitemap, robots.txt)
+docs/screenshots/            screenshots used in this README and the website
 scripts/
   build_apk.py               one-command APK builder (aapt2 → javac → d8 → zipalign → apksigner)
   extract_sprites.py         turns the 9 source JPGs into WebP animation frames + frames.js
