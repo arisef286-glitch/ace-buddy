@@ -9,6 +9,10 @@ OpenAI-compatible server).
 
 The APK is built and ready to install: **[`Ace.apk`](Ace.apk)** (also at `dist/Ace.apk`).
 
+**Direct download (works for anyone, no GitHub account needed):**
+[**Ace.apk — v1.1 release**](https://github.com/arisef286-glitch/ace-buddy/releases/download/v1.1/Ace.apk)
+· [all releases](https://github.com/arisef286-glitch/ace-buddy/releases)
+
 | Home | Chat | Reminders | New reminder |
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Chat](docs/screenshots/chat.png) | ![Reminders](docs/screenshots/reminders.png) | ![New reminder](docs/screenshots/new-reminder.png) |
